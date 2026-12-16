@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1225">
+<meta name="robots" content="noindex, nofollow">
+<title>Saudi-Arabien im Sudan-Konflikt</title>
+<style>
+:root {
+  --bg1: #130f1c;
+  --bg2: #1e1630;
+  --bg3: #251c3a;
+  --text: #f3eef9;
+  --muted: rgba(243,238,249,.65);
+  --glass: rgba(255,255,255,.07);
+  --glass-strong: rgba(255,255,255,.12);
+  --border: rgba(255,255,255,.12);
+  --accent: #b38ae3;
+  --accent2: #d0b4f4;
+  --accent-soft: rgba(179,138,227,.18);
+  --accent-dark: #1a0f2e;
+  --ok: #4ade80;
+  --ok-bg: rgba(52,199,89,.18);
+  --ok-line: #34c759;
+  --bad: #ff8a80;
+  --bad-bg: rgba(255,69,58,.16);
+  --bad-line: #ff453a;
+  --radius: 20px;
+  --shadow: 0 12px 40px rgba(0,0,0,.4);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.22,.8,.24,1);
+}
+
+*{ box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html{ scroll-behavior: smooth; }
+body{
+  font-family: var(--font);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  background-attachment: fixed;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.blobs{ position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blob{ position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; animation: float 24s ease-in-out infinite; }
+.b1{ width: 50vmax; height: 50vmax; background: #6a3f9e; top: -18vmax; left: -14vmax; }
+.b2{ width: 42vmax; height: 42vmax; background: #4a2a7a; bottom: -16vmax; right: -10vmax; animation-delay: -8s; }
+.b3{ width: 28vmax; height: 28vmax; background: #2f6f78; top: 40%; left: 50%; opacity: .28; animation-delay: -15s; }
+@keyframes float{ 0%,100%{ transform: translate(0,0) scale(1); } 50%{ transform: translate(5vmax,3vmax) scale(1.07); } }
+
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.12);
+}
+button{ font-family: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+[hidden]{ display: none !important; }
+
+/* TOP NAV */
+.topnav{
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px;
+  background: rgba(19,15,28,.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+.nav-left{ display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nav-back{
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 18px;
+  background: var(--glass); border: 1px solid var(--border);
+  transition: .2s; flex-shrink: 0;
+}
+.nav-back:hover{ background: var(--glass-strong); }
+.nav-back:active{ transform: scale(.94); }
+.nav-title{
+  font-weight: 700; font-size: 15px; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-tabs{
+  display: none; gap: 4px; padding: 4px;
+  background: rgba(0,0,0,.25); border-radius: 14px;
+}
+.nav-tabs button{
+  padding: 8px 16px; border-radius: 11px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+  transition: .25s;
+}
+.nav-tabs button.active{
+  background: var(--glass-strong); color: var(--text);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.nav-right{ display: flex; align-items: center; gap: 8px; }
+.nav-info{
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 16px; font-weight: 700;
+  background: var(--glass); border: 1px solid var(--border);
+  color: var(--accent); transition: .2s;
+}
+.nav-info:hover{ background: var(--glass-strong); }
+
+@media (min-width: 720px){
+  .nav-tabs{ display: flex; }
+  .nav-title{ font-size: 16px; }
+}
+
+main{ max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.screen{ display: none; animation: rise .45s var(--ease) both; }
+.screen.active{ display: block; }
+@keyframes rise{ from{ opacity: 0; transform: translateY(14px); } to{ opacity: 1; transform: none; } }
+
+/* HOME */
+.hero{ padding: 28px 24px; margin-bottom: 18px; }
+.eyebrow{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+}
+.hero h1{
+  font-size: clamp(1.45rem, 4.8vw, 1.95rem);
+  line-height: 1.22; letter-spacing: -.025em; margin-bottom: 16px;
+}
+.hero p{
+  color: var(--muted); font-size: 15px; line-height: 1.6;
+  margin-bottom: 12px;
+}
+.hero p:last-of-type{ margin-bottom: 0; }
+
+.choice{ display: grid; gap: 12px; margin-top: 22px; }
+@media (min-width: 560px){ .choice{ grid-template-columns: 1fr 1fr; } }
+
+.choice-btn{
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: 22px 20px; border-radius: 18px; text-align: left;
+  background: var(--glass); border: 1px solid var(--border);
+  transition: .25s var(--ease); box-shadow: var(--shadow);
+}
+.choice-btn:hover{ transform: translateY(-3px); background: var(--glass-strong); border-color: rgba(179,138,227,.35); }
+.choice-btn:active{ transform: scale(.98); }
+.choice-btn .ico{
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: var(--accent-dark);
+}
+.choice-btn strong{ display: block; font-size: 16.5px; margin-bottom: 3px; }
+.choice-btn small{ color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+/* STICHPUNKTE */
+.section-label{
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px 2px;
+}
+.card{
+  margin-bottom: 14px; padding: 20px 18px;
+  border-radius: var(--radius);
+}
+.card .num{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 10px;
+  font-weight: 800; font-size: 13px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: var(--accent-dark); margin-bottom: 12px;
+}
+.card h2{
+  font-size: 16.5px; font-weight: 700; letter-spacing: -.015em;
+  margin-bottom: 10px; line-height: 1.3;
+}
+.card p{
+  color: var(--muted); font-size: 14.5px; line-height: 1.55;
+  margin-bottom: 12px;
+}
+.card p:last-child{ margin-bottom: 0; }
+ul.points{ list-style: none; display: grid; gap: 7px; margin-top: 4px; }
+ul.points li{
+  position: relative; padding: 11px 14px 11px 34px;
+  border-radius: 12px; background: rgba(0,0,0,.22);
+  font-size: 14.2px; line-height: 1.45;
+}
+ul.points li::before{
+  content: ""; position: absolute; left: 13px; top: 17px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.subhead{
+  font-size: 13px; font-weight: 700; color: var(--accent2);
+  margin: 14px 0 8px;
+}
+.note{
+  margin-top: 14px; padding: 13px 15px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid rgba(179,138,227,.28);
+  font-size: 13.5px; line-height: 1.5;
+}
+.note strong{ color: var(--accent2); }
+
+/* QUIZ */
+.q-meta{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 10px;
+}
+.q-count{ font-weight: 700; font-size: 13.5px; color: var(--accent); }
+.q-score{ font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.progress{
+  height: 7px; border-radius: 99px; background: rgba(0,0,0,.3);
+  overflow: hidden; margin-bottom: 12px;
+}
+.progress > div{
+  height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width .5s var(--ease);
+}
+.dots{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.dot{
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+  background: var(--glass); border: 1px solid var(--border); color: var(--muted);
+  transition: .2s;
+}
+.dot.cur{ border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dot.ok{ background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.dot.bad{ background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.dot:disabled{ opacity: .4; cursor: default; }
+
+.q-text{
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
+  font-weight: 750; line-height: 1.3; letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+.answers{ display: grid; gap: 10px; }
+.ans{
+  display: flex; align-items: center; gap: 13px; text-align: left; width: 100%;
+  padding: 14px 15px; border-radius: 16px;
+  background: var(--glass); border: 2px solid var(--border);
+  font-size: 14.5px; font-weight: 550; line-height: 1.35;
+  transition: .22s var(--ease);
+}
+.ans .letter{
+  flex: none; width: 2.2em; height: 2.2em; border-radius: 11px;
+  display: grid; place-items: center; font-weight: 800; font-size: .88em;
+  background: var(--accent-soft); color: var(--accent);
+}
+.ans .txt{ flex: 1; }
+.ans:not(.locked):hover{ transform: translateY(-2px); border-color: var(--accent); background: var(--glass-strong); }
+.ans:not(.locked):active{ transform: scale(.98); }
+.ans.locked{ cursor: default; }
+.ans.correct{ background: var(--ok-bg); border-color: var(--ok-line); }
+.ans.correct .letter{ background: var(--ok-line); color: #fff; }
+.ans.wrong{ background: var(--bad-bg); border-color: var(--bad-line); }
+.ans.wrong .letter{ background: var(--bad-line); color: #fff; }
+.ans.chosen{ outline: 2px solid rgba(255,255,255,.2); outline-offset: 2px; }
+
+.feedback{
+  display: none; margin-top: 16px; padding: 15px 16px;
+  border-radius: 16px; border: 2px solid var(--border);
+  background: var(--glass-strong);
+}
+.feedback.show{ display: block; animation: rise .35s var(--ease) both; }
+.feedback.ok{ border-color: var(--ok-line); }
+.feedback.bad{ border-color: var(--bad-line); }
+.fb-title{ font-size: 1.15rem; font-weight: 800; margin-bottom: 3px; }
+.feedback.ok .fb-title{ color: var(--ok); }
+.feedback.bad .fb-title{ color: var(--bad); }
+.fb-sub{ font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+.fb-expl{ font-size: 14px; line-height: 1.5; padding-top: 10px; border-top: 1px solid var(--border); }
+
+.nav-btns{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 22px; flex-wrap: wrap;
+}
+.nav-btns .hint{ flex: 1; text-align: center; font-size: 12.5px; color: var(--muted); min-width: 100px; }
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 14.5px;
+  transition: .25s;
+}
+.btn-primary{
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: var(--accent-dark);
+  box-shadow: 0 8px 22px rgba(179,138,227,.3);
+}
+.btn-primary:hover{ transform: translateY(-2px); }
+.btn-primary:active{ transform: scale(.97); }
+.btn-primary:disabled{ opacity: .4; cursor: not-allowed; transform: none; }
+.btn-ghost{
+  padding: 13px 18px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--border); font-weight: 600;
+}
+.btn-ghost:hover{ background: var(--glass-strong); }
+.btn-ghost:disabled{ opacity: .35; }
+
+/* RESULT */
+.result{ text-align: center; padding: 10px 4px; }
+.ring{
+  position: relative; width: min(200px, 55vw); aspect-ratio: 1; margin: 8px auto 0;
+}
+.ring svg{ width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle{ fill: none; stroke-width: 11; stroke-linecap: round; }
+.ring .track{ stroke: rgba(0,0,0,.25); }
+.ring .val{
+  stroke: var(--accent);
+  stroke-dasharray: 0 1000;
+  transition: stroke-dasharray 1.3s var(--ease);
+}
+.ring .center{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring .pct{ font-size: clamp(2.2rem, 7vw, 3.1rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.ring .of{ margin-top: 3px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.verdict{ margin-top: 20px; font-size: clamp(1.3rem, 4vw, 1.7rem); font-weight: 800; letter-spacing: -.02em; }
+.verdict-sub{ margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+.stats{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 24px auto 0; max-width: 340px; }
+.stat{ padding: 14px 8px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); }
+.stat b{ display: block; font-size: 1.5rem; font-weight: 800; }
+.stat small{ font-size: 11.5px; color: var(--muted); }
+.stat.ok b{ color: var(--ok); }
+.stat.bad b{ color: var(--bad); }
+.review{ display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-top: 20px; }
+.review .dot{ width: 36px; height: 36px; font-size: 13px; }
+.result .btn-primary{ margin-top: 26px; }
+
+/* INFO */
+.overlay{
+  position: fixed; inset: 0; z-index: 60; display: none;
+  background: rgba(0,0,0,.45); backdrop-filter: blur(5px);
+}
+.overlay.open{ display: block; animation: fade .2s both; }
+@keyframes fade{ from{ opacity: 0; } to{ opacity: 1; } }
+.panel{
+  position: absolute; top: 62px; right: 14px;
+  width: min(300px, calc(100vw - 28px));
+  padding: 20px 18px; border-radius: 18px;
+  background: rgba(30,22,48,.92); border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  animation: rise .3s var(--ease) both;
+}
+.panel h4{ font-size: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.panel h4 button{
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--glass); font-size: 14px; display: grid; place-items: center;
+}
+.info-row{
+  font-size: 13.5px; line-height: 1.55; color: var(--muted);
+  margin-bottom: 8px;
+}
+.info-row strong{ color: var(--text); font-weight: 600; }
+.info-note{
+  margin-top: 14px; padding: 12px 13px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid rgba(179,138,227,.25);
+  font-size: 12.5px; line-height: 1.5; color: var(--muted);
+}
+
+footer{
+  text-align: center; padding: 20px 16px 28px;
+  font-size: 12px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="blobs">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<nav class="topnav">
+  <div class="nav-left">
+    <button class="nav-back" id="backBtn" hidden title="Zurück" aria-label="Zurück">←</button>
+    <div class="nav-title" id="navTitle">Sudan-Konflikt</div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button data-view="home" class="active">Start</button>
+    <button data-view="stich">Stichpunkte</button>
+    <button data-view="quiz">Quiz</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-info" id="infoBtn" title="Info" aria-label="Info">i</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="screen active" id="screenHome">
+    <div class="hero glass">
+      <div class="eyebrow">Sozialkunde · Tag der offenen Tür · 08.01.2027</div>
+      <h1>Willkommen auf meiner Website zum Thema „Saudi-Arabien im Sudan-Konflikt“!</h1>
+      <p>
+        Am 08.01.2027 findet an unserer Schule der Tag der offenen Tür statt. Im Rahmen eines Schulprojekts beschäftige ich mich mit dem seit April 2023 andauernden Sudan-Konflikt und insbesondere mit der Rolle Saudi-Arabiens. Dabei geht es darum, welche Interessen Saudi-Arabien verfolgt, wie das Land in den Konflikt eingebunden ist und welche Rolle es bei Friedensverhandlungen und humanitärer Hilfe spielt.
+      </p>
+      <p>
+        Auf dieser Website kannst du meine wichtigsten Stichpunkte nachlesen, die du auch auf meinem Plakat findest. Außerdem gibt es ein kleines Quiz mit zehn Fragen, mit dem du dein Wissen zum Thema testen kannst.
+      </p>
+    </div>
+
+    <div class="choice">
+      <button class="choice-btn" id="goStich">
+        <div class="ico">📋</div>
+        <div>
+          <strong>Stichpunkte</strong>
+          <small>Die Inhalte vom Plakat online nachlesen</small>
+        </div>
+      </button>
+      <button class="choice-btn" id="goQuiz">
+        <div class="ico">🎯</div>
+        <div>
+          <strong>Quiz spielen</strong>
+          <small>10 Fragen – teste dein Wissen</small>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- STICHPUNKTE -->
+  <section class="screen" id="screenStich">
+    <div class="section-label">Stichpunkte</div>
+
+    <article class="card glass">
+      <div class="num">★</div>
+      <h2>Einleitung</h2>
+      <p>Seit April 2023 herrscht im Sudan ein schwerer Krieg zwischen der sudanesischen Armee und den RSF. Millionen Menschen leiden unter den Folgen. Auch andere Staaten sind in den Konflikt verwickelt. Besonders Saudi-Arabien spielt eine wichtige Rolle, da es versucht, zwischen den Konfliktparteien zu vermitteln und die Bevölkerung zu unterstützen.</p>
+    </article>
+
+    <article class="card glass">
+      <div class="num">1</div>
+      <h2>Verbindung zwischen Saudi-Arabien und Sudan</h2>
+      <p>Saudi-Arabien und der Sudan liegen auf gegenüberliegenden Seiten des Roten Meeres. Dadurch bestehen enge geografische, wirtschaftliche und politische Verbindungen.</p>
+      <ul class="points">
+        <li>Nähe zum Roten Meer</li>
+        <li>Wichtige internationale Handelswege</li>
+        <li>Wirtschaftliche Beziehungen zwischen beiden Ländern</li>
+        <li>Gemeinsames Interesse an Stabilität in der Region</li>
+      </ul>
+    </article>
+
+    <article class="card glass">
+      <div class="num">2</div>
+      <h2>Interessen Saudi-Arabiens</h2>
+      <p>Saudi-Arabien möchte seinen politischen und wirtschaftlichen Einfluss in der Region stärken. Ein stabiler Sudan ist dafür besonders wichtig.</p>
+      <ul class="points">
+        <li>Sicherung der Schifffahrtswege am Roten Meer</li>
+        <li>Schutz eigener wirtschaftlicher Investitionen</li>
+        <li>Ausbau des politischen Einflusses in Afrika</li>
+        <li>Vermeidung einer Ausbreitung des Konflikts</li>
+        <li>Gute Beziehungen zur sudanesischen Führung</li>
+      </ul>
+    </article>
+
+    <article class="card glass">
+      <div class="num">3</div>
+      <h2>Saudi-Arabien als Vermittler</h2>
+      <p>Gemeinsam mit den USA organisierte Saudi-Arabien Friedensgespräche in Dschidda (Jeddah). Ziel war es, die Kämpfe zu unterbrechen und eine friedliche Lösung zu erreichen.</p>
+      <ul class="points">
+        <li>Mai 2023: Beginn der Friedensgespräche</li>
+        <li>Vereinbarung zum Schutz der Zivilbevölkerung</li>
+        <li>Bemühungen um eine Waffenruhe</li>
+        <li>Ermöglichung humanitärer Hilfslieferungen</li>
+        <li>Ziel: dauerhafte Beendigung des Krieges</li>
+      </ul>
+      <div class="note"><strong>Problem:</strong> Die vereinbarten Waffenruhen wurden nicht dauerhaft eingehalten.</div>
+    </article>
+
+    <article class="card glass">
+      <div class="num">4</div>
+      <h2>Humanitäre Hilfe</h2>
+      <p>Saudi-Arabien unterstützt die Menschen, die besonders unter dem Krieg leiden. Viele haben ihre Häuser verloren und benötigen dringend Hilfe.</p>
+      <ul class="points">
+        <li>Lieferung von Lebensmitteln und Medikamenten</li>
+        <li>Finanzielle Unterstützung für Hilfsmaßnahmen</li>
+        <li>Unterstützung von Flüchtlingen</li>
+        <li>Evakuierung von Menschen aus dem Sudan</li>
+        <li>Zusammenarbeit mit Hilfsorganisationen</li>
+      </ul>
+      <div class="note"><strong>Interessant:</strong> Saudi-Arabien kündigte 2023 humanitäre Hilfen im Wert von 100 Millionen US-Dollar an.</div>
+    </article>
+
+    <article class="card glass">
+      <div class="num">5</div>
+      <h2>Erfolge und Probleme</h2>
+      <p>Saudi-Arabien konnte wichtige Gespräche zwischen den Konfliktparteien ermöglichen. Trotzdem blieb der Erfolg begrenzt.</p>
+      <div class="subhead">Erfolge</div>
+      <ul class="points">
+        <li>Friedensgespräche organisiert</li>
+        <li>Vereinbarungen über Waffenruhen erreicht</li>
+        <li>Humanitäre Unterstützung ermöglicht</li>
+      </ul>
+      <div class="subhead">Probleme</div>
+      <ul class="points">
+        <li>Waffenruhen hielten nicht dauerhaft</li>
+        <li>Kämpfe gingen weiter</li>
+        <li>Bevölkerung leidet weiterhin</li>
+        <li>Keine dauerhafte Friedenslösung</li>
+      </ul>
+    </article>
+
+    <article class="card glass">
+      <div class="num">★</div>
+      <h2>Fazit</h2>
+      <p>Saudi-Arabien ist ein wichtiger Akteur im Sudan-Konflikt. Das Land versucht, durch Verhandlungen den Krieg zu beenden und unterstützt gleichzeitig die betroffene Bevölkerung. Neben humanitären Zielen verfolgt Saudi-Arabien auch eigene wirtschaftliche und politische Interessen, besonders am Roten Meer. Trotz seiner Bemühungen konnte bisher kein dauerhafter Frieden erreicht werden.</p>
+    </article>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screenQuiz">
+    <div class="q-meta">
+      <div class="q-count" id="qCount">Frage 1 von 10</div>
+      <div class="q-score" id="qScore">0 von 10 beantwortet</div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="dots" id="dots"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback">
+      <div class="fb-title" id="fbTitle"></div>
+      <div class="fb-sub" id="fbSub"></div>
+      <div class="fb-expl" id="fbExpl"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" id="prevBtn">← Zurück</button>
+      <div class="hint" id="navHint"></div>
+      <button class="btn btn-primary" id="nextBtn">Weiter →</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="screenResult">
+    <div class="result">
+      <div class="ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"/>
+          <circle class="val" id="ringVal" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="center">
+          <div class="pct" id="resPct">0%</div>
+          <div class="of" id="resOf">0 von 10</div>
+        </div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="verdict-sub" id="verdictSub"></div>
+      <div class="stats">
+        <div class="stat ok"><b id="resOk">0</b><small>Richtig</small></div>
+        <div class="stat bad"><b id="resBad">0</b><small>Falsch</small></div>
+        <div class="stat"><b id="resPct2">0%</b><small>Quote</small></div>
+      </div>
+      <div class="review" id="review"></div>
+      <button class="btn btn-primary" id="restartBtn">Nochmal spielen</button>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="panel" id="infoPanel">
+    <h4>Info <button id="closeInfo" aria-label="Schließen">×</button></h4>
+    <div class="info-row"><strong>Owner:</strong> sxschx28</div>
+    <div class="info-row"><strong>Website hosted by</strong> GitHub</div>
+    <div class="info-row"><strong>Version:</strong> 1.2</div>
+    <div class="info-note">
+      Dies ist eine private Website im Rahmen eines Schulprojekts. Ein Impressum ist nicht erforderlich.
+    </div>
+  </div>
+</div>
+
+<footer>Saudi-Arabien im Sudan-Konflikt · Sozialkunde</footer>
+
+<script>
+(function(){
+  var screens = {
+    home: document.getElementById("screenHome"),
+    stich: document.getElementById("screenStich"),
+    quiz: document.getElementById("screenQuiz"),
+    result: document.getElementById("screenResult")
+  };
+  var backBtn = document.getElementById("backBtn");
+  var navTitle = document.getElementById("navTitle");
+  var tabBtns = document.querySelectorAll("#navTabs button");
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.remove("active"); });
+    screens[name].classList.add("active");
+    window.scrollTo(0,0);
+    backBtn.hidden = (name === "home");
+    var titles = { home: "Sudan-Konflikt", stich: "Stichpunkte", quiz: "Quiz", result: "Ergebnis" };
+    navTitle.textContent = titles[name] || "Sudan-Konflikt";
+    tabBtns.forEach(function(b){
+      b.classList.toggle("active", b.dataset.view === name || (name === "result" && b.dataset.view === "quiz"));
+    });
+  }
+
+  document.getElementById("goStich").onclick = function(){ show("stich"); };
+  document.getElementById("goQuiz").onclick = function(){ startQuiz(); };
+  backBtn.onclick = function(){ show("home"); };
+
+  tabBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if(b.dataset.view === "quiz") startQuiz();
+      else show(b.dataset.view);
+    });
+  });
+
+  var QUESTIONS = [
+    { q:"Seit wann herrscht der Krieg im Sudan?", a:["Seit April 2023","Seit Januar 2022","Seit August 2024","Seit März 2021"], c:0, e:"Der aktuelle Krieg im Sudan begann im <b>April 2023</b> zwischen der sudanesischen Armee und den RSF." },
+    { q:"Welche zwei Konfliktparteien kämpfen im Sudan gegeneinander?", a:["Saudi-Arabien und die USA","Sudanesische Armee und RSF","Ägypten und Äthiopien","Sudan und Saudi-Arabien"], c:1, e:"Die beiden Hauptparteien sind die <b>sudanesische Armee</b> und die <b>RSF</b> (Rapid Support Forces)." },
+    { q:"Durch welches Gewässer sind Saudi-Arabien und der Sudan geografisch miteinander verbunden?", a:["Mittelmeer","Persischer Golf","Rotes Meer","Schwarzes Meer"], c:2, e:"Saudi-Arabien und der Sudan liegen auf gegenüberliegenden Seiten des <b>Roten Meeres</b>." },
+    { q:"Was möchte Saudi-Arabien durch seine Rolle im Sudan-Konflikt unter anderem erreichen?", a:["Den eigenen politischen und wirtschaftlichen Einfluss stärken","Den Sudan vollständig übernehmen","Den Handel am Roten Meer beenden","Die Beziehungen zu Afrika abbrechen"], c:0, e:"Saudi-Arabien möchte vor allem seinen <b>politischen und wirtschaftlichen Einfluss</b> in der Region stärken." },
+    { q:"Mit welchem Land organisierte Saudi-Arabien gemeinsam Friedensgespräche?", a:["Ägypten","China","Russland","USA"], c:3, e:"Die Friedensgespräche wurden gemeinsam mit den <b>USA</b> organisiert." },
+    { q:"In welcher Stadt fanden die Friedensgespräche im Mai 2023 statt?", a:["Riad","Dschidda (Jeddah)","Kairo","Khartum"], c:1, e:"Die Gespräche fanden im Mai 2023 in <b>Dschidda (Jeddah)</b> statt." },
+    { q:"Welchen Wert hatten die von Saudi-Arabien 2023 angekündigten humanitären Hilfen?", a:["10 Millionen US-Dollar","50 Millionen US-Dollar","100 Millionen US-Dollar","500 Millionen US-Dollar"], c:2, e:"Saudi-Arabien kündigte 2023 humanitäre Hilfen im Wert von <b>100 Millionen US-Dollar</b> an." },
+    { q:"Welche Hilfe leistete Saudi-Arabien für die Menschen im Sudan?", a:["Lieferung von Lebensmitteln und Medikamenten","Bau neuer Militärstützpunkte","Schließung aller Hilfsorganisationen","Einstellung sämtlicher Hilfslieferungen"], c:0, e:"Saudi-Arabien lieferte unter anderem <b>Lebensmittel und Medikamente</b> und unterstützte Flüchtlinge." },
+    { q:"Warum konnten die Friedensbemühungen bisher keinen dauerhaften Erfolg erzielen?", a:["Weil keine Gespräche organisiert wurden","Weil alle Hilfslieferungen verboten wurden","Weil Saudi-Arabien den Sudan verlassen hat","Weil vereinbarte Waffenruhen nicht dauerhaft eingehalten wurden"], c:3, e:"Die vereinbarten <b>Waffenruhen wurden nicht dauerhaft eingehalten</b>, deshalb gingen die Kämpfe weiter." },
+    { q:"Welche Aussage beschreibt die Rolle Saudi-Arabiens im Sudan-Konflikt am besten?", a:["Saudi-Arabien beteiligt sich ausschließlich militärisch am Krieg","Saudi-Arabien vermittelt zwischen den Parteien und unterstützt die Bevölkerung","Saudi-Arabien hat den Krieg vollständig beendet","Saudi-Arabien hat keinerlei Verbindung zum Sudan"], c:1, e:"Saudi-Arabien tritt vor allem als <b>Vermittler</b> auf und leistet humanitäre Hilfe für die Bevölkerung." }
+  ];
+  var N = QUESTIONS.length;
+  var LETTERS = ["A","B","C","D"];
+  var OK_SUBS = ["Sehr gut!","Genau richtig!","Stark!","Perfekt!","Super!"];
+  var BAD_SUBS = ["Leider falsch. Richtig ist {L}.","Knapp daneben! Richtig ist {L}.","Nicht ganz – richtig ist {L}.","Schade! Die richtige Antwort ist {L}."];
+  var RESULTS = [
+    {max:3, t:"Da ist noch Luft nach oben!", s:"Schau dir die Stichpunkte noch einmal an und versuch es erneut."},
+    {max:5, t:"Ein guter Anfang!", s:"Du hast schon einiges mitgenommen – da geht noch mehr."},
+    {max:7, t:"Gut gemacht!", s:"Solides Wissen über den Sudan-Konflikt."},
+    {max:9, t:"Sehr gut!", s:"Das war richtig stark – fast alles gewusst!"},
+    {max:10, t:"Perfekt!", s:"Alle Fragen richtig – hervorragend!"}
+  ];
+
+  var cur = 0, answers = [];
+
+  function firstUnanswered(){ for(var i=0;i<N;i++) if(answers[i]===null) return i; return N; }
+  function answeredCount(){ var n=0; for(var i=0;i<N;i++) if(answers[i]!==null) n++; return n; }
+  function correctCount(){ var n=0; for(var i=0;i<N;i++) if(answers[i]===QUESTIONS[i].c) n++; return n; }
+
+  function renderDots(){
+    var box = document.getElementById("dots"), fu = firstUnanswered();
+    box.innerHTML = "";
+    for(var i=0;i<N;i++){
+      (function(i){
+        var b = document.createElement("button");
+        b.className = "dot"; b.textContent = i+1; b.type = "button";
+        if(i===cur) b.classList.add("cur");
+        if(answers[i]!==null) b.classList.add(answers[i]===QUESTIONS[i].c ? "ok" : "bad");
+        if(i > fu) b.disabled = true;
+        b.onclick = function(){ goTo(i); };
+        box.appendChild(b);
+      })(i);
+    }
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[cur];
+    document.getElementById("qCount").textContent = "Frage "+(cur+1)+" von "+N;
+    document.getElementById("progressBar").style.width = ((cur+1)/N*100)+"%";
+    document.getElementById("qScore").textContent = answeredCount()+" von "+N+" beantwortet";
+    document.getElementById("qText").textContent = q.q;
+    var box = document.getElementById("answers");
+    box.innerHTML = "";
+    q.a.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ans";
+      b.innerHTML = '<span class="letter">'+LETTERS[i]+'</span><span class="txt"></span>';
+      b.querySelector(".txt").textContent = text;
+      b.onclick = function(){ choose(i); };
+      box.appendChild(b);
+    });
+    var fb = document.getElementById("feedback");
+    fb.className = "feedback";
+    if(answers[cur] !== null) reveal();
+    renderDots();
+    renderNav();
+  }
+
+  function reveal(){
+    var q = QUESTIONS[cur], pick = answers[cur], ok = pick === q.c;
+    var btns = document.getElementById("answers").children;
+    for(var i=0;i<btns.length;i++){
+      var b = btns[i];
+      b.classList.add("locked");
+      b.classList.remove("correct","wrong","chosen");
+      b.classList.add(i===q.c ? "correct" : "wrong");
+      if(i===pick) b.classList.add("chosen");
+    }
+    var fb = document.getElementById("feedback");
+    fb.className = "feedback show " + (ok ? "ok" : "bad");
+    document.getElementById("fbTitle").textContent = ok ? "Richtig!" : "Leider falsch!";
+    var subs = ok ? OK_SUBS : BAD_SUBS;
+    document.getElementById("fbSub").textContent = subs[cur % subs.length].replace("{L}", LETTERS[q.c]);
+    document.getElementById("fbExpl").innerHTML = "<b>Erklärung:</b> " + q.e;
+  }
+
+  function choose(i){
+    if(answers[cur] !== null) return;
+    answers[cur] = i;
+    reveal();
+    document.getElementById("qScore").textContent = answeredCount()+" von "+N+" beantwortet";
+    renderDots();
+    renderNav();
+  }
+
+  function renderNav(){
+    var prev = document.getElementById("prevBtn");
+    var next = document.getElementById("nextBtn");
+    var hint = document.getElementById("navHint");
+    var answered = answers[cur] !== null;
+    var last = cur === N-1;
+    prev.disabled = cur === 0;
+    prev.style.visibility = cur === 0 ? "hidden" : "visible";
+    if(last){
+      next.textContent = "Quiz abschließen ✓";
+      var all = answeredCount() === N;
+      next.disabled = !all;
+      hint.textContent = all ? "" : (answered ? (N-answeredCount())+" offen" : "Antwort wählen");
+    } else {
+      next.textContent = "Weiter →";
+      next.disabled = !answered;
+      hint.textContent = answered ? "" : "Antwort wählen";
+    }
+  }
+
+  function goTo(i){
+    if(i<0 || i>=N || i===cur) return;
+    if(i > firstUnanswered()) return;
+    cur = i;
+    renderQuestion();
+  }
+
+  function next(){
+    if(document.getElementById("nextBtn").disabled) return;
+    if(cur === N-1) finish();
+    else goTo(cur+1);
+  }
+  function prev(){ if(cur>0) goTo(cur-1); }
+
+  function startQuiz(){
+    answers = [];
+    for(var i=0;i<N;i++) answers.push(null);
+    cur = 0;
+    show("quiz");
+    renderQuestion();
+  }
+
+  function finish(){
+    if(answeredCount() < N) return;
+    var ok = correctCount(), bad = N-ok, pct = Math.round(ok/N*100);
+    document.getElementById("resOk").textContent = ok;
+    document.getElementById("resBad").textContent = bad;
+    document.getElementById("resPct").textContent = pct+"%";
+    document.getElementById("resPct2").textContent = pct+"%";
+    document.getElementById("resOf").textContent = ok+" von "+N;
+    var r = RESULTS[RESULTS.length-1];
+    for(var i=0;i<RESULTS.length;i++){ if(ok <= RESULTS[i].max){ r = RESULTS[i]; break; } }
+    document.getElementById("verdict").textContent = r.t;
+    document.getElementById("verdictSub").textContent = r.s;
+    var rv = document.getElementById("review");
+    rv.innerHTML = "";
+    for(var j=0;j<N;j++){
+      (function(j){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot " + (answers[j]===QUESTIONS[j].c ? "ok" : "bad");
+        b.textContent = j+1;
+        b.onclick = function(){ cur=j; show("quiz"); renderQuestion(); };
+        rv.appendChild(b);
+      })(j);
+    }
+    var ring = document.getElementById("ringVal");
+    var circ = 2 * Math.PI * 52;
+    ring.style.strokeDasharray = "0 1000";
+    show("result");
+    setTimeout(function(){ ring.style.strokeDasharray = (circ*ok/N) + " 1000"; }, 50);
+  }
+
+  document.getElementById("prevBtn").onclick = prev;
+  document.getElementById("nextBtn").onclick = next;
+  document.getElementById("restartBtn").onclick = startQuiz;
+
+  var overlay = document.getElementById("overlay");
+  document.getElementById("infoBtn").onclick = function(){ overlay.classList.add("open"); };
+  document.getElementById("closeInfo").onclick = function(){ overlay.classList.remove("open"); };
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) overlay.classList.remove("open"); });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") overlay.classList.remove("open");
+    if(!screens.quiz.classList.contains("active")) return;
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.toLowerCase(), idx = -1;
+    if("abcd".indexOf(k) > -1) idx = "abcd".indexOf(k);
+    else if("1234".indexOf(k) > -1) idx = parseInt(k,10)-1;
+    if(idx > -1){ choose(idx); return; }
+    if(e.key === "ArrowRight") next();
+    else if(e.key === "ArrowLeft") prev();
+  });
+})();
+</script>
+</body>
+</html>
